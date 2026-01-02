@@ -1,12 +1,14 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { Cartcomp } from './cartcomp/cartcomp';
+import { Productlist } from './productlist/productlist';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [Cartcomp, Productlist],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrl: './app.css',
+  standalone: true,
 })
 export class App {
-  protected readonly title = signal('my-app');
+  title = 'E-Commerce Store';
 }

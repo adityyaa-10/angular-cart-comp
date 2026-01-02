@@ -1,0 +1,19 @@
+<div>
+  <img [src]="item.img" [alt]="item.name" />
+  <h3>{{ item.name | uppercase | slice : 0 : 3 }}</h3>
+  <p>{{ item.price | currency : 'EUR' }}</p>
+  <p>{{ item.rating | starrating }}</p>
+  @if (item.instock) {
+  <button>Buy now</button>
+  } @else {
+  <p>Out of Stock!!</p>
+  }
+  <button (click)="add_to_cart()">Add to cart</button>
+  @switch (item.category) { @case ('electronics') {
+  <p>Delivery time: {{ getdeliveryDate(1) | date : 'mediumDate' }}</p>
+  } @case ('furniture') {
+  <p>Delivery time: {{ getdeliveryDate(2) | date : 'mediumDate' }}</p>
+  } @default {
+  <p>Delivery time: {{ getdeliveryDate(7) | date : 'mediumDate' }}</p>
+  } }
+</div>
